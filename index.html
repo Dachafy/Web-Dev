@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 4</title>
+</head>
+<body>
+    <h3>Exercise 1: The Leap Year</h3>
+    <button onclick="myFunction1()">Try it</button>
+    <p id="demo"></p>
+    <script>
+        function myFunction1() {
+        let year = prompt("Enter the year: ");
+        if (year === null || year ==="") {
+            msg = "Cannot be empty.";
+        } else if (year < 0) {
+            msg = "Cannot be less than 0."
+        } else if ((year % 4 === 0 &&  year % 100 !== 0) || (year % 400 === 0))  {
+            msg = year + " is a leap year.";
+        } else {
+            msg = year + " is not a leap year.";
+        }
+        document.getElementById("demo").innerHTML = msg;
+        }
+    </script>
+    <h3>Exercise 2</h3>
+    <p id="demo2"></p>
+    <button onclick="myFunction2()">Try it</button>
+    <script>
+        function myFunction2() {
+            const array = ["Red", "Green", "White", "Black"];
+
+            const color = array.join(", ")
+
+            document.getElementById("demo2").textContent = color;
+
+        }
+        myFunction2();
+    </script>
+    
+    <h3>Exercise 3</h3>
+    <p id="demo3"></p>
+    <p id="clock"></p>
+    <p id="timer"></p>
+    <script>
+        function myFunction3() {
+            const d = new Date();
+            const hour = d.getHours();
+            let greeting = "";
+
+            if (hour < 12) {
+                greeting = "Good Morning";
+            } else if (hour < 18) {
+                greeting = "Good Afternoon";
+            } else {
+                greeting = "Good Evening"
+            }
+            const timeString = d.toLocaleDateString();
+            document.getElementById("clock").textContent = "Current Time: " + timeString;
+
+            const hours = String(d.getHours()).padStart(2, '0');
+            const minutes = String(d.getMinutes()).padStart(2, '0');
+            const seconds = String(d.getSeconds()).padStart(2, '0');
+
+            const currentTime = `${hours}:${minutes}:${seconds}`;
+            document.getElementById("timer").textContent = currentTime;
+            document.getElementById("demo3").innerHTML = greeting + "!";
+
+        }    
+        setInterval(myFunction, 1000);   
+        myFunction3(); 
+    </script>
+    <button onclick="myFunction3()">Try it</button>
+    <h3>Exercise 4</h3>
+    <div class="container">
+
+    <label>Input Message:</label>
+    <textarea id="cipher-input" placeholder="Enter text to process..."></textarea>
+
+    <label>Shift Value (0-25):</label>
+    <input type="number" id="cipher-shift" value="3">
+
+    <div class="button-group">
+        <button class="btn-encrypt" onclick="myFunction4(true)">Encrypt</button>
+        <button class="btn-decrypt" onclick="myFunction4(false)">Decrypt</button>
+    </div>
+
+    <label>Output Result:</label>
+    <textarea id="cipher-output" readonly placeholder="Result will appear here..."></textarea>
+</div>
+    <script>
+        function myFunction4(isEncrypt) {
+            let text = document.getElementById("cipher-input").value;
+            let shiftValue = document.getElementById("cipher-shift").value;
+            //convert str to int
+            let shift = parseInt(shiftValue) || 0;
+
+            if (!isEncrypt) {
+                shift = (26 - (shift % 26)) % 26;
+            }
+            let result = "";
+            for (let i = 0; i < text.length; i++){
+                let char = text[i];
+
+                if (char.match(/[a-z]/i)) {
+                    let code = text.charCodeAt(i);
+                    let base = (code >= 65 && code <= 90) ? 65 : 97;
+
+                    char = String.fromCharCode(((code - base + shift) % 26) + base);
+                }
+                result += char;
+            }
+            document.getElementById("cipher-output").value = result;
+
+        }
+
+    </script>
+
+</body>
+</html>
