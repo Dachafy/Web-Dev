@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 2</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="lab2.js" defer></script>
+</head>
+<body class=" flex items-center justify-center p-4">
+    <div class="card w-full max-w-lg bg-base-100">
+
+        <div class="card-body">
+            <h3>Location Selector</h3>
+            <form action="https://jsonplaceholder.typicode.com/posts" method="post">
+                <div class="space-y-4">
+                    <div class="form-control">
+                        <label class="label">
+                            <span>Province</span>
+                        </label>
+                        <select name="province" id="province" class="select" >
+                            <option value="" disabled selected>Select Province</option>
+                        </select>
+                    </div>
+
+                    <div class="form-control">
+                        <label class="label">
+                            <span>District</span>
+                        </label>
+                        <select name="district" id="district" class="select" disabled>
+                            <option value="" disabled selected>Select District</option>
+                        </select>
+                    </div>
+
+                    <div class="form-control">
+                        <label class="label">
+                            <span>Commune</span>
+                        </label>
+                        <select name="commune" id="commune" class="select" disabled>
+                            <option value="" disabled selected>Select Commune</option>
+                        </select>
+                    </div>
+
+                    <div class="form-control">
+                        <label class="label">
+                            <span>Village</span>
+                        </label>
+                        <select name="village" id="village" class="select" disabled>
+                            <option value="" disabled selected>Select Village</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="card-actions justify-end mt-4">
+                    <button type="submit" value="Submit" class="btn btn-primary">Submit</button>
+                    <button class="btn btn-danger" onclick="window.location.reload()">Reset</button>
+
+                </div>
+            </form>
+    
+        </div>
+    </div>
+    
+</body>
+</html>

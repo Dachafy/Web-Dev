@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page B</title>
+</head>
+<body>
+     <h1>Exercise 1 scenario B</h1>
+    <p>This is a page for exercise 1 scenario B. Click the button below to go to Tiktok.</p>
+    <button onclick="goToFacebook()">Go to Tiktok</button>
+    <script>
+        function goToFacebook(){
+            const windowObj = window.open("https://www.tiktok.com/en/", "_blank");
+            setTimeout(() => {
+                windowObj.location.replace("./pageC.html");
+            }, 5000);
+        }
+    </script>
+    
+    
+</body>
+</html>
