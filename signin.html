@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In Page</title>
+    <link rel="stylesheet" href="signin.css">
+    <style>
+        /* Styles to match your screenshots */
+        #login { padding: 20px; background: white; border-radius: 8px; }
+        .registered-container { margin-top: 20px; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 100%; max-width: 600px; margin-left: auto; margin-right: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th { text-align: left; border-bottom: 1px solid #eee; padding: 10px; color: #666; font-size: 14px; }
+        td { padding: 10px; border-bottom: 1px solid #eee; font-size: 14px; }
+        
+        /* Matching the button colors from your screenshot */
+        .btn-delete { background: #ff5e62; color: white; border: none; padding: 6px 15px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+        .btn-clear { background: #ff00cc; color: white; border: none; padding: 12px 20px; border-radius: 8px; cursor: pointer; flex: 1; font-weight: bold; }
+        #button { background: #4d00ff; color: white; border: none; padding: 12px 20px; border-radius: 8px; cursor: pointer; flex: 1; font-weight: bold; }
+        
+        .flex-buttons { display: flex; gap: 10px; margin-top: 20px; }
+        form { max-width: 500px; margin: auto; }
+    </style>
+</head>
+<body>
+    <form id="registrationForm">
+        <div id="img">
+            <img src="github.svg" width="100">
+        </div>
+        <h1 style="text-align: center;">Register User</h1>
+        
+        <div id="login">
+            <nav>
+                <label for="fullName">Full Name</label>
+                <br>
+                <input id="fullName" class="input" type="text" placeholder="Full Name" required>
+            </nav>
+            <br>
+            <nav>
+                <label for="email">Email</label>
+                <br>
+                <input id="email" class="input" type="email" placeholder="Email" required>
+            </nav>
+            <br>
+            <nav>
+                <label for="phone">Phone</label>
+                <br>
+                <input id="phone" class="input" type="text" placeholder="Phone" required>
+            </nav>
+            
+            <div class="flex-buttons">
+                <button class="btn-clear" type="button" onclick="clearForm()">Clear</button>
+                <button id="button" type="submit">Register</button>
+            </div>
+        </div>
+    </form>
+
+    <div class="registered-container">
+        <h3>Registered Users</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="userTableBody">
+                </tbody>
+        </table>
+    </div>
+
+    <script>
+        // Load data on start
+        window.onload = function () {
+            renderTable();
+        }
+
+        // Add user to list and save to localStorage
+        document.getElementById("registrationForm").onsubmit = function(e) {
+            e.preventDefault();
+            
+            const userData = {
+                id: Date.now(),
+                name: document.getElementById("fullName").value,
+                email: document.getElementById("email").value,
+                phone: document.getElementById("phone").value
+            };
+
+            let users = JSON.parse(localStorage.getItem("usersList")) || [];
+            users.push(userData);
+            localStorage.setItem("usersList", JSON.stringify(users));
+            
+            this.reset(); 
+            renderTable();
+        };
+
+        // Render the list into the table
+        function renderTable() {
+            const tbody = document.getElementById("userTableBody");
+            const users = JSON.parse(localStorage.getItem("usersList")) || [];
+            tbody.innerHTML = "";
+
+            users.forEach(user => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${user.name}</td>
+                        <td>${user.email}</td>
+                        <td>${user.phone}</td>
+                        <td><button class="btn-delete" onclick="deleteUser(${user.id})">Delete</button></td>
+                    </tr>
+                `;
+            });
+        }
+
+        // Delete specific user row
+        function deleteUser(id) {
+            let users = JSON.parse(localStorage.getItem("usersList")) || [];
+            users = users.filter(u => u.id !== id);
+            localStorage.setItem("usersList", JSON.stringify(users));
+            renderTable();
+        }
+
+        function clearForm() {
+            document.getElementById("registrationForm").reset();
+        }
+    </script>
+</body>
+</html>

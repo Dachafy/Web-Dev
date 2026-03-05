@@ -1,0 +1,52 @@
+#login {
+    border-style: solid;
+    border-radius: 20px;
+    border-width: 2px;
+    font-size: 20px;
+    padding: 30px 20px;
+    margin-left: auto;
+    margin-right: auto;
+    width:10cm;   
+}
+
+#back{
+    text-align: center;
+    border-style: solid;
+    border-radius: 20px;
+    border-width: 2px;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0px 30px;
+}
+
+#img {
+    display: flex;
+    justify-content: center;
+}
+
+#fpassword {
+    margin-left: 110px;
+    text-decoration: none;
+}
+
+.input {
+    width: 100%;
+    font-size: 25px;
+    border-radius: 15px;
+    border-style: solid;
+    margin-top: 10px;
+}
+
+#button {
+    font-size: 20px;
+    cursor: pointer;  
+    padding: 10px 155px;
+    border-style: solid;
+    border-radius: 15px;
+    margin-left: 4px;
+}
+
+#sup {
+    text-decoration: none;
+}
